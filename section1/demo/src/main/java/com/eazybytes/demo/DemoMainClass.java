@@ -15,9 +15,13 @@ public class DemoMainClass {
          System.out.println("Vehiclel name from srping context is: "+veh.getName());
 
          String hello = context.getBean(String.class);
-         System.out.println("String  value from srping contecxt is: "+hello);
+         System.out.println("String  value from srping context is: "+hello);
 
          Integer num = context.getBean(Integer.class);
-         System.out.println("Integer  value from srping contecxt is: "+num);
+         System.out.println("Integer  value from srping context is: "+num);
+
+         String hello1 = (String) context.getBean("hello");
+         System.out.println("String  value from srping context by name is: "+hello);
+
      }
 }
