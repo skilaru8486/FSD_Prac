@@ -18,7 +18,7 @@ public class UserController {
 //        return "Fetch user with userId: "+userId + " and the post: "+postId;
 //    }
 
-    @GetMapping({"/{userId}/posts/{postId}", "/api/dummy/users/{userId}"})
+    @GetMapping({"/{userId}/posts/{postId}", "/{userId}"})
     public ResponseEntity<String> searchUserPostWithMultiPathVariables(@PathVariable Long userId,
                                                                @PathVariable(required = false) Long postId) {
 
@@ -64,7 +64,7 @@ public class UserController {
 
     @GetMapping("/headers/http-headers")
     public String searchUserWithHttpHeadersMap(@RequestHeader HttpHeaders requestHeader) {
-        return "Received:  "+ requestHeader.getFirst("User-Agent")+ "  "+requestHeader.get("User-Location");
+        return "Received:  "+ requestHeader.getFirst("User-Agent")+ "  "+requestHeader.getFirst("User-Location");
     }
 
     @PostMapping ()

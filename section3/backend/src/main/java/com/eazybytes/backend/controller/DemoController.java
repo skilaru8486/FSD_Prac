@@ -12,7 +12,7 @@ public class DemoController {
 //@RequestMapping("/home")
 //@RequestMapping(path = "/home", method = RequestMethod.GET)
 @RequestMapping(path = "/home", method = {RequestMethod.GET, RequestMethod.DELETE},
-        consumes = "application/json", produces = "applicatiom/json")
+        consumes = "application/json", produces = "application/json")
     public String sayHello(){
         return "Hello World!";
     }
