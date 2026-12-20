@@ -1,6 +1,10 @@
 package com.eazybytes.backend.controller;
 
+import com.eazybytes.backend.dto.UserDto;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.RequestEntity;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -15,13 +19,13 @@ public class UserController {
 //    }
 
     @GetMapping({"/{userId}/posts/{postId}", "/api/dummy/users/{userId}"})
-    public String searchUserPostWithMultiPathVariables(@PathVariable Long userId,
-                                                       @PathVariable(required = false) Long postId) {
+    public ResponseEntity<String> searchUserPostWithMultiPathVariables(@PathVariable Long userId,
+                                                               @PathVariable(required = false) Long postId) {
 
         if (postId == null) {
-            return "Fetch user with userId: " + userId;
+            return ResponseEntity.ok( "Fetch user with userId: " + userId);
         }
-        return "Fetch user with userId: " + userId + " and the post: " + postId;
+        return ResponseEntity.ok ("Fetch user with userId: " + userId + " and the post: " + postId);
     }
 
     @GetMapping("/{userId}/orders/{orderId}")
@@ -60,6 +64,21 @@ public class UserController {
 
     @GetMapping("/headers/http-headers")
     public String searchUserWithHttpHeadersMap(@RequestHeader HttpHeaders requestHeader) {
-        return "Received:  "+ requestHeader.get("User-Agent")+ "  "+requestHeader.get("User-Location");
+        return "Received:  "+ requestHeader.getFirst("User-Agent")+ "  "+requestHeader.get("User-Location");
+    }
+
+    @PostMapping ()
+    public String createUser(@RequestBody UserDto userDetails) {
+        return "Created user: "+userDetails;
+    }
+
+    @PostMapping ("/request-entity")
+    public  ResponseEntity<String> createUserWithRequestEntity(RequestEntity<UserDto> requestEntity) {
+//        HttpHeaders httpHeaders = requestEntity.getHeaders();
+        UserDto userDto = requestEntity.getBody();
+//        String param = requestEntity.getUrl().getQuery();
+//        String path = requestEntity.getUrl().getPath();
+        return ResponseEntity.status(HttpStatus.CREATED).header("Custom-Header", "ExampleValue")
+                .body("Created user: "+userDto);
     }
 }
