@@ -4,6 +4,6 @@ import com.eazybytes.jobportal.entity.Company;
 
 import java.util.List;
 
-public interface ICompanyService {
+public interface CompanyService {
     List<Company> getAllCompanies();
 }

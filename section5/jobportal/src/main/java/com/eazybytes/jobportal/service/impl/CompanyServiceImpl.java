@@ -2,13 +2,13 @@ package com.eazybytes.jobportal.service.impl;
 
 import com.eazybytes.jobportal.entity.Company;
 import com.eazybytes.jobportal.repository.CompanyRepository;
-import com.eazybytes.jobportal.service.ICompanyService;
+import com.eazybytes.jobportal.service.CompanyService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CompanyServiceImpl implements ICompanyService {
+public class CompanyServiceImpl implements CompanyService {
    private final CompanyRepository companyRepository;
 
    public  CompanyServiceImpl(CompanyRepository companyRepository) {

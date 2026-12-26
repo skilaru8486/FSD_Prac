@@ -1,7 +1,7 @@
 package com.eazybytes.jobportal.company.controller;
 
 import com.eazybytes.jobportal.entity.Company;
-import com.eazybytes.jobportal.service.ICompanyService;
+import com.eazybytes.jobportal.service.CompanyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,10 +14,10 @@ import java.util.List;
 @RequestMapping("/companies")
 public class CompanyController {
 
-    private final ICompanyService companyService;
+    private final CompanyService companyService;
 
     @Autowired // Optional
-    public CompanyController(ICompanyService companyService) {
+    public CompanyController(CompanyService companyService) {
         this.companyService = companyService;
     }
     @GetMapping(version = "1.0")
