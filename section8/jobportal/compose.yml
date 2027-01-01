@@ -1,6 +1,6 @@
 services:
   dbservice:
-    image: mysql:latest
+    image: mysql:8.4
     container_name: jobportaldb
     ports:
       - "3306:3306"
@@ -8,4 +8,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: jobportal
     volumes:
-      - /Users/siddharthakilaru/Desktop/FSD_AI/jobportal-data:/var/lib/mysql
+      - jobportal-data:/var/lib/mysql
+#      - /Users/siddharthakilaru/Desktop/FSD_AI/jobportal-data:/var/lib/mysql
+volumes:                                # no indentation, same level as "services:"
+  jobportal-data:

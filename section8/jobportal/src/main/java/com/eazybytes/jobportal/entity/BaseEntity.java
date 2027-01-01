@@ -5,8 +5,6 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -21,7 +19,6 @@ import java.time.Instant;
 public class BaseEntity {
 
     @CreatedDate
-    @CreationTimestamp
     @Column(name = "CREATED_AT", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -30,7 +27,6 @@ public class BaseEntity {
     private String createdBy;
 
     @LastModifiedDate
-    @UpdateTimestamp
     @Column(name = "UPDATED_AT", insertable = false)
     private Instant updatedAt;
 
